@@ -5,16 +5,17 @@ import { Reveal } from "@/components/reveal";
 import { PageHero } from "@/components/page-hero";
 import { CtaSection } from "@/components/cta-section";
 import { JsonLd } from "@/components/json-ld";
-import { breadcrumbLd } from "@/lib/seo";
+import { breadcrumbLd, pageMeta } from "@/lib/seo";
 import { site } from "@/lib/site";
 import { BUILDER } from "@/lib/portfolio";
 
-export const metadata: Metadata = {
+// 2026-12-12: 설명 끝이 "창업·브랜드·공간 컨설팅"이라 검색 결과에서 컨설팅 회사로 읽혔다 → 11/17 결정(인테리어 디자인 브랜드)에 맞춤.
+export const metadata: Metadata = pageMeta({
   title: "회사 소개 — 가게의 각을 잡는 사람들",
   description:
-    `브랜드각은 국가공인 경영지도사와 백화점·쇼핑몰 브랜드 매장을 직접 시공해 온 ${BUILDER}가 함께 일하는 창업·브랜드·공간 컨설팅입니다.`,
-  alternates: { canonical: "/company" },
-};
+    `브랜드각은 국가공인 경영지도사와 백화점·쇼핑몰 브랜드 매장을 직접 시공해 온 ${BUILDER}가 함께 일하는 매장 인테리어 디자인·시공 팀입니다.`,
+  path: "/company",
+});
 
 // 회사 소개 — 신뢰는 이름의 뜻, 팀 구조, 일하는 원칙, 확인 가능한 사실로만 만든다.
 // 2026-11-10 대표 결정: 공간·시공은 (주)디자인드비 실명으로, 실적은 직접 시공한 8곳만(lib/portfolio.ts).

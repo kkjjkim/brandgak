@@ -6,7 +6,7 @@ import { Section, Eyebrow } from "@/components/section";
 import { PageHero } from "@/components/page-hero";
 import { JsonLd } from "@/components/json-ld";
 import { LeadForm } from "@/components/lead-form";
-import { breadcrumbLd, faqLd } from "@/lib/seo";
+import { breadcrumbLd, faqLd, pageMeta } from "@/lib/seo";
 import { INDUSTRIES, getIndustry } from "@/lib/industries";
 import { getAllInsights } from "@/lib/insights";
 import { CONCEPT_BOARDS } from "@/lib/concept-boards";
@@ -37,18 +37,13 @@ export function generateMetadata({
   const ind = getIndustry(params.industry);
   if (!ind) return {};
   // 검색어를 타이틀 맨 앞에 둔다 — 네이버 웹사이트 컬렉션이 정확한 문구로 잡는다.
-  return {
+  return pageMeta({
     title: `${ind.keyword} — ${ind.headline}`,
     description: ind.lead,
+    path: `/interior/${ind.slug}`,
+    image: ind.image,
     keywords: ind.keywords,
-    alternates: { canonical: `/interior/${ind.slug}` },
-    openGraph: {
-      title: `${ind.keyword} | ${site.brandNameKo}`,
-      description: ind.lead,
-      type: "website",
-      images: [{ url: ind.image }],
-    },
-  };
+  });
 }
 
 export default function IndustryPage({

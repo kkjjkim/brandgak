@@ -8,7 +8,7 @@ import { CtaSection } from "@/components/cta-section";
 import { InsightWorkCard } from "@/components/insight-work-card";
 import { ReadTracker } from "@/components/read-tracker";
 import { JsonLd } from "@/components/json-ld";
-import { articleLd, breadcrumbLd, faqLd } from "@/lib/seo";
+import { articleLd, breadcrumbLd, faqLd, pageMeta } from "@/lib/seo";
 import { InsightKeyPoints } from "@/components/insight-key-points";
 import { InsightFaq } from "@/components/insight-faq";
 import { RelatedInsights } from "@/components/related-insights";
@@ -30,20 +30,14 @@ export function generateMetadata({
 }): Metadata {
   const post = getInsight(params.slug);
   if (!post) return {};
-  return {
+  return pageMeta({
     title: post.title,
     description: post.description,
+    path: `/insights/${post.slug}`,
+    image: post.cover,
     keywords: post.keywords,
-    alternates: { canonical: `/insights/${post.slug}` },
-    openGraph: {
-      title: post.title,
-      description: post.description,
-      type: "article",
-      publishedTime: post.date,
-      modifiedTime: post.updated,
-      images: [{ url: post.cover }],
-    },
-  };
+    article: { publishedTime: post.date, modifiedTime: post.updated },
+  });
 }
 
 // 글 끝 상담 제안 — 읽은 글의 상황에서 바로 받을 수 있는 것 한 줄. 상담은 원래 무료라 지어낸 약속이 아니다.
@@ -57,6 +51,12 @@ const OFFER_BY_CATEGORY: Record<string, string> = {
   "브랜드 컨설팅": "이름과 분위기가 정해졌다면 다음은 그게 보이는 공간입니다. 간판부터 매장 안까지 한 방향으로 디자인하고 시공합니다.",
 };
 const OFFER_DEFAULT = "업종과 평수만 알려주세요. 그 매장에 맞는 디자인 방향과 진행 순서를 상담에서 같이 잡습니다.";
+
+// "2026-12-12" → "2026. 12. 12." 날짜를 글자로 보여 준다(검색·AI 가 최신 글인지 화면에서도 읽게).
+function fmtDate(d: string): string {
+  const [y, m, day] = d.split("-").map(Number);
+  return y && m && day ? `${y}. ${m}. ${day}.` : d;
+}
 
 export default function InsightPage({ params }: { params: { slug: string } }) {
   const post = getInsight(params.slug);
@@ -81,6 +81,20 @@ export default function InsightPage({ params }: { params: { slug: string } }) {
       />
 
       <Section>
+        {/* 발행일·고친 날을 화면에 적는다 — 구조화 데이터(datePublished·dateModified)와 같은 값. */}
+        {post.date && (
+          <p className="mx-auto mb-6 max-w-2xl text-sm text-foreground/55">
+            {post.updated > post.date ? (
+              <>
+                <time dateTime={post.updated}>{fmtDate(post.updated)}</time> 고침 · 처음 쓴 날{" "}
+                <time dateTime={post.date}>{fmtDate(post.date)}</time>
+              </>
+            ) : (
+              <time dateTime={post.date}>{fmtDate(post.date)}</time>
+            )}{" "}
+            · 브랜드각
+          </p>
+        )}
         <InsightKeyPoints points={post.summary} />
         <article
           className="prose-insight mx-auto max-w-2xl"
@@ -121,6 +135,8 @@ export default function InsightPage({ params }: { params: { slug: string } }) {
           cover: post.cover,
           date: post.date,
           updated: post.updated,
+          category: post.category,
+          keywords: post.keywords,
         })}
       />
       {post.faq.length > 0 && <JsonLd data={faqLd(post.faq)} />}

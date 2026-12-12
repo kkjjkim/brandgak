@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "@/components/json-ld";
 import { PortfolioCard } from "@/components/portfolio-card";
-import { breadcrumbLd } from "@/lib/seo";
+import { breadcrumbLd, pageMeta } from "@/lib/seo";
 import { INDUSTRIES } from "@/lib/industries";
 import { BUILDER, PORTFOLIO, portfolioImage } from "@/lib/portfolio";
 import { CTA_LABEL, site } from "@/lib/site";
@@ -10,12 +10,13 @@ import { CTA_LABEL, site } from "@/lib/site";
 // 2026-11-17 다시 씀: 예전 서비스 페이지는 "창업 컨설팅·브랜드 컨설팅·공간 설계" 세 가지를 따로 팔아
 // 권리금·정책자금·사업계획서 상담까지 끌어왔고, 번호 카드·만든 이미지(대표가 11/10 "AI 티"로 지적한 요소)가 남아 있었다.
 // 이제 "매장 인테리어 디자인·시공" 하나만, 홈 B안과 같은 흰 바탕·사진·글 단락으로 보여준다.
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "서비스 — 매장 인테리어 디자인·시공",
   description:
     "카페·식당·뷰티·리테일 매장의 인테리어 디자인과 시공. 상담부터 디자인, 시공까지 한 팀이 이어서 맡습니다. 시공 (주)디자인드비(실내건축공사업 등록).",
-  alternates: { canonical: "/service" },
-};
+  path: "/service",
+  image: "/portfolio/bbw-centum-1600.webp",
+});
 
 const HERO = portfolioImage("bbw-centum");
 const P = "text-[15px] leading-[1.8] text-[#333]";

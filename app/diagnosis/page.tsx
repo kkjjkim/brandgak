@@ -3,7 +3,7 @@ import { Section } from "@/components/section";
 import { PageHero } from "@/components/page-hero";
 import { JsonLd } from "@/components/json-ld";
 import { DiagnosisWizard } from "@/components/diagnosis-wizard";
-import { breadcrumbLd, faqLd } from "@/lib/seo";
+import { breadcrumbLd, faqLd, pageMeta } from "@/lib/seo";
 import { getAllInsights } from "@/lib/insights";
 import { QUESTIONS } from "@/lib/diagnosis";
 
@@ -12,10 +12,11 @@ export const revalidate = 21600;
 
 // 검색 의도가 "업체 찾기"가 아니라 "내가 뭘 해야 하지"인 사람을 받는 페이지.
 // 인사이트 글은 읽고 나가지만, 도구는 입력하고 결과를 받으려 남는다.
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "내 가게 컨셉 진단 — 지금 뭐부터 해야 하는지 1분 만에",
   description:
     "업종·단계·규모·타깃만 고르면 지금 단계에서 먼저 해야 할 일과 조심할 것을 알려드립니다. 창업 준비 순서가 막막할 때 1분이면 됩니다.",
+  path: "/diagnosis",
   keywords: [
     "가게 컨셉",
     "매장 컨셉 잡기",
@@ -24,14 +25,7 @@ export const metadata: Metadata = {
     "매장 창업 체크",
     "인테리어 준비",
   ],
-  alternates: { canonical: "/diagnosis" },
-  openGraph: {
-    title: "내 가게 컨셉 진단 — 지금 뭐부터 해야 하는지 1분 만에",
-    description:
-      "업종·단계·규모·타깃만 고르면 지금 먼저 해야 할 일과 조심할 것을 알려드립니다.",
-    type: "website",
-  },
-};
+});
 
 // 진단 도구 자체에 대한 문답 — AI 답변엔진이 그대로 인용하기 좋은 포맷.
 const FAQS = [

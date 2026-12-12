@@ -5,16 +5,17 @@ import { PageHero } from "@/components/page-hero";
 import { CtaSection } from "@/components/cta-section";
 import { ConceptBoardSpread } from "@/components/concept-board-spread";
 import { JsonLd } from "@/components/json-ld";
-import { breadcrumbLd } from "@/lib/seo";
+import { breadcrumbLd, pageMeta } from "@/lib/seo";
 import { CONCEPT_BOARDS } from "@/lib/concept-boards";
 import { CONCEPTS } from "@/lib/concepts";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "업종별 컨셉 보드 — 카페·베이커리·레스토랑·미용실·편집숍·와인바",
   description:
     "사장님의 고민을 한 문장의 컨셉으로 정리하고, 그 문장을 재료와 동선으로 옮기는 방법을 업종별 컨셉 보드로 보여드립니다.",
-  alternates: { canonical: "/concepts" },
-};
+  path: "/concepts",
+  image: "/concepts/board-roastery-1600.webp",
+});
 
 // 2026-10 개편: 새 컨셉 보드 6개(고민 → 컨셉 문장 → 공간으로 푸는 법 → 키워드·색·재료)를 앞세우고,
 // 예전 컨셉 10개는 아래 "더 많은 컨셉"으로 짧게 남긴다(옛 링크 /concepts#slug 가 계속 닿도록 id 유지).

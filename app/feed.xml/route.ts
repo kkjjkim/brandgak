@@ -40,7 +40,7 @@ export function GET() {
     <title>${esc(site.brandNameKo)} 인사이트</title>
     <link>${site.url}/insights</link>
     <atom:link href="${site.url}/feed.xml" rel="self" type="application/rss+xml" />
-    <description>창업·브랜드·공간 디자인에 관한 실전 인사이트.</description>
+    <description>매장 인테리어 디자인·시공과 매장 창업 실무 글.</description>
     <language>ko</language>${
       updated
         ? `\n    <lastBuildDate>${new Date(`${updated}T00:00:00Z`).toUTCString()}</lastBuildDate>`

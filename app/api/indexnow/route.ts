@@ -29,10 +29,11 @@ export async function GET(request: Request) {
     return NextResponse.json({ ok: false, reason: "unauthorized" }, { status: 401 });
   }
 
-  // 오늘·어제 공개분(크론이 하루 빠져도 다음 날 잡히게).
+  // 오늘·어제 공개분과 고친 글(크론이 하루 빠져도 다음 날 잡히게).
   const days = new Set([kstDate(0), kstDate(-1)]);
   const candidates = getAllInsights()
-    .filter((p) => days.has(p.date))
+    // 크게 고친 글(updated)도 같이 알린다 — 보강한 글을 검색엔진이 다시 읽게(2026-12-12).
+    .filter((p) => days.has(p.date) || days.has(p.updated))
     .map((p) => `${site.url}/insights/${p.slug}`);
 
   // 실제로 열리는 글만 보낸다 — 이 요청이 ISR 캐시도 데워 준다.

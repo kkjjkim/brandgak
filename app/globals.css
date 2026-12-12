@@ -112,6 +112,16 @@
   .prose-insight hr {
     @apply my-10 border-border;
   }
+  /* 표 — 서식이 없어 칸 구분 없이 글자만 붙어 보였다(2026-12-12). 휴대폰에서는 표만 옆으로 민다. */
+  .prose-insight table {
+    @apply my-7 block w-full max-w-full border-collapse overflow-x-auto text-[0.95rem] leading-relaxed;
+  }
+  .prose-insight th {
+    @apply whitespace-nowrap border border-border bg-secondary/50 px-3.5 py-2.5 text-left font-bold text-foreground;
+  }
+  .prose-insight td {
+    @apply min-w-[7rem] border border-border px-3.5 py-2.5 align-top;
+  }
 }
 
 /* ── 2026-10 개편: 움직임 기반 ───────────────────────── */
