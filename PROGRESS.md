@@ -299,6 +299,34 @@
       ③ **대표 확인(10/27 "하루 만에 할 수 있어")** → 신청 뒤 약속을 "영업일 하루 안에 경영지도사가 직접 전화"로 못 박음(홈 신청 단계 1·완료 페이지·진단 결과 폼·글 끝 상담 띠). 못 지키게 되면 네 곳 문구만 되돌린다.
 - **볼 것(2주 뒤)**: GA4 `checklist_start`→`checklist_submit`, Resend 연락처 수(`list-contacts`), 메일 열람. 명단 0이면 상자 문구·위치(글 중간)로 한 번 더 시험.
 
+## 2026-12-12 — 노출 재점검: 공유·검색 정보 고침 + 얇은 글 26편 보강 + 새 글 23편 (클라우드 세션)
+- **대표 지시(12/12)**: "노출이 잘 안되나? 챗지피티·제미나이·퍼플렉시티 등에 잘 노출되게 해주고, 최고의 마케터로서 검수하고 고칠 거 있으면 고쳐라. 인사이트 글 필요하면 잘 노출되는 것들로 많이 올려라."
+- **진단**: 사이트·글 발행·신청 접수는 정상인데 손님이 안 온다(60일 신청 1건). 원인은 ① 새 도메인이라 바깥에서 가리키는 곳이 없음 ② 글 58편 중 26편이 2,000자 안팎으로 얇고 제목이 검색어와 어긋남
+  ③ 공유·검색 정보 오류(글·서비스·회사 페이지의 og:url·og:image 가 전부 홈, 검색엔진용 회사 이름이 '폴앤마리', 다루는 분야가 창업 컨설팅 위주) ④ 표가 서식 없이 나감 ⑤ 파비콘 404 ⑥ 서치콘솔·GA4 숫자를 7주째 못 봄.
+- [x] **공유·검색 정보**(`lib/seo.ts` `pageMeta()` 새로 만듦): 글·목록·회사·서비스·시공 사례·컨셉·진단·업종 페이지가 제 주소·제 그림으로 og/twitter/canonical 을 낸다. 글은 발행일·고친 날(article:published_time/modified_time) 포함.
+- [x] **구조화 데이터**: ProfessionalService `name` 을 브랜드각으로(`legalName` 폴앤마리, `alternateName`, `logo`), `knowsAbout` 을 매장 인테리어 중심 7개로, Service 를 "매장 인테리어 디자인·시공"(상담·디자인·시공 3개)으로.
+  Article 에 `url`·`isPartOf`(블로그)·`articleSection`·`keywords` 추가. 시공사 등록 문구는 `site.showLicense` 를 따른다.
+- [x] **글 화면**: 글 머리에 발행일·고친 날 표시, 표에 테두리·머리칸·가로 스크롤(`.prose-insight table`, 표가 있는 글 전부), 목록 아래 **주제별로 찾기**(`lib/insight-topics.ts` 5묶음: 업종별 / 순서·업체·계약 / 건물·인허가·소방 / 디자인·설비·마감 / 돈·세금·창업 준비).
+- [x] **아이콘**: `app/favicon.ico`(16~64), `app/apple-icon.png`(180), `public/logo-512.png` — 기존 '브' 아이콘 모양 그대로. `/favicon.ico` 404 해소.
+- [x] **색인 알림**: `/api/indexnow` 크론이 그날 **고친 글(updated)** 도 보낸다(전에는 새 글만). `llms.txt`·RSS 설명을 인테리어 중심으로.
+- [x] **얇은 글 26편 보강**(전부 `updated: 2026-12-12`, 2,000자 안팎 → 3,500~4,100자, 요약 4줄·FAQ 5개·표·내부 링크, 제목 25편을 검색어에 맞게 고침. 주소(slug)는 그대로):
+  large-cafe-trend, store-flow-design, store-lighting, store-renewal, beauty-salon-interior, bakery-store-layout, delivery-kitchen-layout, small-space-interior, interior-site-checklist,
+  why-concept-first, brand-concept-first, small-cafe-branding, franchise-vs-brand, pre-open-marketing, data-driven-operation, business-plan-before-construction, cafe-startup-order, restaurant-checklist,
+  interior-quote-guide, interior-contract, interior-consulting, key-money, location-analysis, restaurant-permit, unmanned-store-management, beauty-salon-startup.
+  견적서·계약서 글은 11/10 원칙대로 범위·절차 중심으로 다시 씀(하자·대금 구조·위약금 내용 없음). `restaurant-permit` 의 "위생교육 온라인으로도 가능"은 식품위생법 제41조 제6항(신규 영업자는 집합교육)과 달라 뺌. 계약서 글의 공정위 표준계약서 안내도 넣지 않음(서식에 보수·지체 조항이 있음). `lib/checklist.ts` 의 글 제목 4개도 새 제목으로.
+- [x] **새 글 23편**(전부 `date: 2026-12-12`, 4,100~5,100자, 사람들이 실제로 묻는 말 기준 — 네이버·구글 자동완성과 AI 검색 질문형):
+  - 돈·계약: interior-vat-refund(부가세 환급), interior-depreciation(감가상각), rent-free-period(렌트프리), turnkey-interior(턴키), interior-drawing-3d-guide(도면 보는 법)
+  - 건물·인허가: commercial-building-use-change(용도변경), illegal-building-check(위반건축물), septic-tank-capacity(정화조), store-electric-capacity-upgrade(전기 증설), accessible-facility-rules(장애인 편의시설)
+  - 소방·옥외·소음: multi-use-business-fire-rules(다중이용업소), fire-safety-completion-certificate(소방완비증명서), store-terrace-awning-rules(테라스·어닝), interior-construction-noise(공사 소음)
+  - 설비·디자인: exposed-ceiling-interior(노출천장), store-hvac-ventilation(냉난방·환기), store-facade-design(파사드), cafe-bar-table-dimensions(바·테이블 치수)
+  - 업종: wine-bar-interior, izakaya-interior, korean-bbq-restaurant-interior, flagship-store-interior, showroom-interior
+- **쓴 규칙**: AI 검색이 그대로 따 가기 좋게 첫 문단에 답 → 질문형 소제목 → 표·체크리스트 → FAQ. 숫자와 조문은 국가법령정보센터 현행본·고시·한전 약관·통계 원문에서 확인한 것만(글마다 근거 기록을 만들어 대조, 확인 못 한 숫자는 뺌).
+  가격·할인 표현, 우리에게 불리한 약속, 지어낸 사례·숫자 없음. 시공 사례 인용은 사이트에 올라 있는 디자인드비 실적만.
+- **검수**: 전 글 형식 검사(front matter·분량·금지어·내부 링크·외부 링크 0) + 숫자·조문 문장 대조. 제목이 바뀐 글을 옛 제목으로 부르던 내부 링크 글자도 새 제목으로 맞춤.
+  `pnpm typecheck`·`pnpm lint`·`pnpm build` 통과.
+- **사람이 할 것**: ① 세금 글 2편(부가세 환급·감가상각)은 세무사 눈으로 한 번 확인 권장 ② 서치콘솔·GA4: 크롬 Claude 확장에서 search.google.com·analytics.google.com '항상 허용' ③ 서치콘솔·네이버 서치어드바이저에서 새 글 색인 요청(Aside)
+  ④ 바깥 언급 만들기(네이버 블로그·원탑 유튜브 설명·구글 비즈니스 프로필·네이버 플레이스) — AI 검색은 여러 곳에서 같은 이름이 나올 때 인용한다 ⑤ 월요일 10:40 점검 예약 작업에 Gmail·Resend·저장소 쓰기 권한 붙여 다시 만들지 결정.
+
 ## 주간 점검
 
 ### 2026-10-15 (목, 자동 실행)

@@ -26,7 +26,7 @@ export const CHECKLIST: ChecklistGroup[] = [
       "필요한 평수와 주방·창고가 차지할 비율을 대략 잡았다",
       "내 메뉴·업종에 꼭 필요한 설비를 적었다 (배기, 가스, 급배수, 전기 용량)",
     ],
-    read: { title: "상권 분석, 유동인구보다 먼저 볼 것", slug: "location-analysis" },
+    read: { title: "상권분석 하는 법, 상가 자리 고를 때 직접 확인할 것", slug: "location-analysis" },
   },
   {
     title: "B. 자리에서 직접 볼 것",
@@ -50,7 +50,7 @@ export const CHECKLIST: ChecklistGroup[] = [
       "배기 덕트를 밖으로 뺄 수 있는 경로가 있다 (튀김·구이 업종)",
       "급배수 위치와 화장실 상태를 봤다",
     ],
-    read: { title: "음식점 오픈 전 인허가", slug: "restaurant-permit" },
+    read: { title: "음식점 영업신고 순서와 인허가", slug: "restaurant-permit" },
   },
   {
     title: "D. 돈",
@@ -62,7 +62,7 @@ export const CHECKLIST: ChecklistGroup[] = [
       "렌트프리 기간과 인테리어 공사 기간의 임대료를 정했다",
       "총 창업 자금이 A에서 정한 상한 안에 들어온다",
     ],
-    read: { title: "권리금, 얼마가 적정한지 판단하는 기준", slug: "key-money" },
+    read: { title: "권리금 판단 기준, 넘겨받는 시설 보는 법", slug: "key-money" },
   },
   {
     title: "E. 계약서",
@@ -85,7 +85,7 @@ export const CHECKLIST: ChecklistGroup[] = [
       "입주 전 상태를 날짜가 남는 사진·영상으로 찍어 두었다",
       "인허가 순서(위생교육, 소방, 영업신고)를 공사 전에 확인했다",
     ],
-    read: { title: "인테리어 현장 점검, 공사 단계별로 볼 것", slug: "interior-site-checklist" },
+    read: { title: "인테리어 공사 현장 확인, 단계마다 사장님이 정할 것", slug: "interior-site-checklist" },
   },
 ];
 

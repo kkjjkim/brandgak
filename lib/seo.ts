@@ -164,8 +164,9 @@ export function serviceLd(): Record<string, unknown> {
           itemOffered: {
             "@type": "Service",
             name: "매장 인테리어 시공",
-            description:
-              "실내건축공사업 등록 업체 (주)디자인드비가 시공합니다.",
+            description: site.showLicense
+              ? "실내건축공사업 등록 업체 (주)디자인드비가 시공합니다."
+              : "(주)디자인드비가 시공합니다.",
           },
         },
       ],
