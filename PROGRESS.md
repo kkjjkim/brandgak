@@ -324,6 +324,8 @@
   가격·할인 표현, 우리에게 불리한 약속, 지어낸 사례·숫자 없음. 시공 사례 인용은 사이트에 올라 있는 디자인드비 실적만.
 - **검수**: 전 글 형식 검사(front matter·분량·금지어·내부 링크·외부 링크 0) + 숫자·조문 문장 대조. 제목이 바뀐 글을 옛 제목으로 부르던 내부 링크 글자도 새 제목으로 맞춤.
   `pnpm typecheck`·`pnpm lint`·`pnpm build` 통과.
+- **배포 확인(12/12 밤)**: 실제 주소에서 새 글 23편 모두 200, 사이트맵 94개(인사이트 81) 전부 200, `/favicon.ico` 200, 글별 og:url·og:image 제 값, 홈 구조화 데이터 이름 브랜드각. GPTBot·OAI-SearchBot·ChatGPT-User·PerplexityBot·ClaudeBot·Google-Extended·bingbot·Yeti 모두 200.
+  사이트맵 94개 주소를 IndexNow 로 알림: api.indexnow.org 200, bing.com 200, searchadvisor.naver.com 200.
 - **사람이 할 것**: ① 세금 글 2편(부가세 환급·감가상각)은 세무사 눈으로 한 번 확인 권장 ② 서치콘솔·GA4: 크롬 Claude 확장에서 search.google.com·analytics.google.com '항상 허용' ③ 서치콘솔·네이버 서치어드바이저에서 새 글 색인 요청(Aside)
   ④ 바깥 언급 만들기(네이버 블로그·원탑 유튜브 설명·구글 비즈니스 프로필·네이버 플레이스) — AI 검색은 여러 곳에서 같은 이름이 나올 때 인용한다 ⑤ 월요일 10:40 점검 예약 작업에 Gmail·Resend·저장소 쓰기 권한 붙여 다시 만들지 결정.
 
