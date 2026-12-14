@@ -23,6 +23,8 @@ export const INSIGHT_TOPICS: { title: string; lead: string; slugs: string[] }[] 
       "clinic-interior",
       "academy-interior",
       "study-cafe-interior",
+      "kids-cafe-interior",
+      "optical-shop-interior",
       "pilates-studio-interior",
       "self-photo-studio-interior",
       "flower-shop-interior",
