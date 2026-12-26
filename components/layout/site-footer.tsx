@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { site, footerNavItems } from "@/lib/site";
 import { INDUSTRIES } from "@/lib/industries";
+import { PLAN_PAGES } from "@/lib/plan-pages";
 import { BUILDER, BUILDER_ADDRESS } from "@/lib/portfolio";
 
 // 꼬리말 (2026-11-10 B안): 연회색 바탕, 12px 회색 글씨. 사업자·시공사 정보 + 한 줄 메뉴.
@@ -48,6 +49,13 @@ export function SiteFooter() {
           {INDUSTRIES.map((i) => (
             <Link key={i.slug} href={`/interior/${i.slug}`} className="py-1 hover:text-foreground">
               {i.keyword}
+            </Link>
+          ))}
+        </nav>
+        <nav aria-label="평수별 매장 배치" className="flex flex-wrap gap-x-3 text-[11px] text-[#767676]">
+          {PLAN_PAGES.map((p) => (
+            <Link key={p.biz} href={p.path} className="py-1 hover:text-foreground">
+              {p.h1}
             </Link>
           ))}
         </nav>

@@ -17,7 +17,8 @@ export const site = {
   // 커스텀 도메인을 사면 이 한 줄만 바꾸면 사이트맵·OG·구조화 데이터가 전부 따라 바뀐다.
   url: "https://www.brandgak.com",
   // 공유·검색 미리보기 썸네일 (카톡/문자/구글). public 경로.
-  ogImage: "/hero/hero.jpg",
+  // 2026-12-26: 만든 그림(hero.jpg)이 회사 대표 사진처럼 나가고 있어 직접 시공한 매장 사진(Yellow Basket 가로수길)으로 바꿨다.
+  ogImage: "/og-store.jpg",
   // 검색 키워드 (전국·업종·서비스 조합)
   keywords: [
     "브랜드각",
@@ -96,6 +97,7 @@ export const site = {
 // 머리말 메뉴 — 2026-11-10 B안: 시공 사례 · 상담 두 개만. 인사이트는 꼬리말에서 연결.
 export const navItems = [
   { href: "/portfolio", label: "시공 사례" },
+  { href: "/plan", label: "3D 배치" }, // 2026-12-26 추가 — 평수별 배치 미리보기
   { href: "/#apply", label: "상담" },
 ] as const;
 
@@ -103,6 +105,7 @@ export const navItems = [
 // 서비스(/service)는 이제 사이트맵에만 있다 — 다시 넣을지는 대표 확인 필요(docs/redesign-1110-b-result.md).
 export const footerNavItems = [
   { href: "/portfolio", label: "시공 사례" },
+  { href: "/plan", label: "평수별 3D 배치" },
   { href: "/insights", label: "인사이트" },
   { href: "/service", label: "서비스" },
   { href: "/company", label: "회사 소개" },

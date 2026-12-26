@@ -12,8 +12,10 @@ export type Industry = {
   keyword: string;
   // 본문 소제목에 쓰는 짧은 이름 ("미용실 인테리어에서"는 어색하다)
   shortName: string;
-  // 상담 폼 업종 칸에 자동으로 채워질 값
-  formIndustry: string;
+  // 상담 폼 업종 칩에 미리 눌러 둘 값(홈 폼과 같은 다섯 가지)
+  formIndustry: "카페" | "식당" | "뷰티" | "리테일" | "기타";
+  // 3D 배치 미리보기에서 열 업종과 평수. 없으면 미리보기를 싣지 않는다.
+  plan?: { biz: "cafe" | "restaurant" | "salon" | "retail"; pyeong: number };
   image: string;
   headline: string;
   lead: string;
@@ -28,11 +30,55 @@ export type Industry = {
 };
 
 export const INDUSTRIES: Industry[] = [
+  // 2026-12-26 추가: "카페 인테리어"는 자동완성 말이 가장 많은데 대형카페 페이지만 있고 정작 카페 페이지가 없었다.
+  {
+    slug: "cafe",
+    keyword: "카페 인테리어",
+    shortName: "카페",
+    formIndustry: "카페",
+    plan: { biz: "cafe", pyeong: 15 },
+    image: "/og-store.jpg",
+    headline: "바 자리가 정해져야 좌석이 정해집니다",
+    lead: "카페는 바와 급배수, 전기가 먼저 자리를 잡고 남은 곳에 테이블이 들어갑니다. 사진 속 분위기보다 이 순서가 매일의 일과 좌석 수를 정합니다.",
+    principle: [
+      {
+        title: "바는 만드는 순서대로 놓습니다",
+        body: "주문을 받고, 내리고, 담고, 건네는 순서가 한 방향으로 흘러야 바쁜 시간에 두 사람이 부딪히지 않습니다. 커피머신과 제빙기, 싱크가 어디 놓이느냐에 따라 바 길이가 달라지고, 바 길이가 홀 크기를 정합니다.",
+      },
+      {
+        title: "앉는 시간에 맞춰 의자를 고릅니다",
+        body: "금방 마시고 나가는 가게라면 창가 바 자리와 작은 테이블이 맞고, 오래 머무는 가게라면 등받이와 콘센트가 필요합니다. 한 가지로 통일하기보다 어떤 손님을 몇 자리 받을지 나눠 보는 것이 먼저입니다.",
+      },
+      {
+        title: "줄 서는 자리도 자리입니다",
+        body: "문을 열었을 때 줄이 앉은 손님 등 뒤로 이어지면 앉은 사람도 기다리는 사람도 불편합니다. 바 앞에 서 있을 자리와 음료를 받아 가는 자리를 따로 비워 두어야 합니다.",
+      },
+    ],
+    mistakes: [
+      "머신과 냉장고를 고르기 전에 바를 짜서, 장비가 들어가지 않거나 콘센트가 모자랍니다",
+      "좌석 수만 세다가 컵과 원두 상자를 둘 창고가 없어 홀 구석에 쌓입니다",
+      "참고 사진의 천장과 조명을 그대로 옮겼는데, 층고와 창 방향이 달라 다른 느낌이 됩니다",
+    ],
+    faqs: [
+      {
+        q: "작은 카페도 상담할 수 있나요?",
+        a: "네. 평수와 상관없이 상담합니다. 직접 시공한 매장 가운데는 8평짜리도 있습니다.",
+      },
+      {
+        q: "계약 전인데 상담해도 되나요?",
+        a: "네. 급배수와 전기 용량, 천장 높이는 계약 뒤에 바꾸기 어려운 것들이라 계약 전에 보는 편이 좋습니다. 보고 있는 매장의 평수와 사진이 있으면 이야기가 빨라집니다.",
+      },
+    ],
+    insightSlugs: ["cafe-interior", "cafe-bar-table-dimensions", "small-space-interior", "cafe-startup-cost", "cafe-startup-order", "small-cafe-branding"],
+    conceptSlugs: [],
+    keywords: ["카페 인테리어", "카페 인테리어 업체", "10평 카페 인테리어", "20평 카페 인테리어", "소형 카페 인테리어", "개인 카페 인테리어"],
+  },
   {
     slug: "beauty-salon",
     keyword: "미용실 인테리어",
     shortName: "미용실",
-    formIndustry: "미용실·뷰티샵",
+    formIndustry: "뷰티",
+    plan: { biz: "salon", pyeong: 15 },
     image: "/interior/beauty-salon.jpg",
     headline: "카페와 기준이 다릅니다",
     lead: "손님이 서너 시간을 한자리에 앉아 있고, 조명이 곧 결과물을 보여주는 도구입니다. 카페 기준으로 설계하면 예쁜데 운영이 안 되는 공간이 나옵니다.",
@@ -65,7 +111,7 @@ export const INDUSTRIES: Industry[] = [
         a: "가능합니다. 다만 전체 공사가 항상 답은 아닙니다. 조명 교체나 배치 조정처럼 작은 개선으로 해결되는 경우도 많아, 원인부터 함께 가려드립니다.",
       },
     ],
-    insightSlugs: ["beauty-salon-interior", "store-flow-design", "small-space-interior"],
+    insightSlugs: ["beauty-salon-interior", "small-hair-salon-interior", "nail-shop-interior", "skin-care-shop-interior", "beauty-salon-startup", "store-lighting"],
     conceptSlugs: ["nest", "sodam"],
     keywords: ["미용실 인테리어", "헤어샵 인테리어", "네일샵 인테리어", "뷰티샵 인테리어", "미용실 창업"],
   },
@@ -73,7 +119,7 @@ export const INDUSTRIES: Industry[] = [
     slug: "bakery",
     keyword: "베이커리 인테리어",
     shortName: "베이커리",
-    formIndustry: "베이커리·디저트",
+    formIndustry: "카페",
     image: "/concepts/mellow.jpg",
     headline: "제품이 곧 인테리어입니다",
     lead: "손님은 빵을 보고 들어오고, 진열을 보고 더 삽니다. 공간의 역할은 분위기를 만드는 게 아니라 제품을 가장 잘 보이게 하는 것입니다.",
@@ -106,7 +152,7 @@ export const INDUSTRIES: Industry[] = [
         a: "가능합니다. 평수보다 진열 높이와 통로 폭의 조합이 체감 풍성함을 좌우합니다.",
       },
     ],
-    insightSlugs: ["large-cafe-trend", "store-flow-design", "small-cafe-branding"],
+    insightSlugs: ["bakery-store-layout", "bakery-startup-equipment", "dessert-cafe-startup", "large-cafe-trend", "store-lighting"],
     conceptSlugs: ["mellow", "sodam"],
     keywords: ["베이커리 인테리어", "빵집 인테리어", "디저트 카페 인테리어", "베이커리 창업", "제과점 인테리어"],
   },
@@ -114,7 +160,8 @@ export const INDUSTRIES: Industry[] = [
     slug: "large-cafe",
     keyword: "대형카페 인테리어",
     shortName: "대형카페",
-    formIndustry: "대형카페",
+    formIndustry: "카페",
+    plan: { biz: "cafe", pyeong: 40 },
     image: "/concepts/sora.jpg",
     headline: "넓어서 더 어려운 공간입니다",
     lead: "평수가 크면 유리할 것 같지만, 큰 공간일수록 빈 느낌이 위험합니다. 대형카페의 승부는 '어떻게 채우느냐'가 아니라 '어떻게 나누느냐'입니다.",
@@ -147,15 +194,16 @@ export const INDUSTRIES: Industry[] = [
         a: "가능합니다. 다만 메뉴가 늘면 주방 면적과 동선이 달라집니다. 공간을 나누기 전에 메뉴 구성부터 함께 정리하는 편이 낫습니다.",
       },
     ],
-    insightSlugs: ["large-cafe-trend", "store-flow-design", "data-driven-operation"],
+    insightSlugs: ["large-cafe-trend", "cafe-interior", "cafe-bar-table-dimensions", "store-hvac-ventilation", "store-flow-design", "data-driven-operation"],
     conceptSlugs: ["sora", "cityline", "daon"],
-    keywords: ["대형카페 인테리어", "대형카페 창업", "교외 카페 인테리어", "베이커리 카페 인테리어", "카페 인테리어"],
+    keywords: ["대형카페 인테리어", "대형카페 창업", "교외 카페 인테리어", "베이커리 카페 인테리어"],
   },
   {
     slug: "restaurant",
-    keyword: "레스토랑 인테리어",
-    shortName: "레스토랑",
-    formIndustry: "레스토랑·주점",
+    keyword: "식당·레스토랑 인테리어",
+    shortName: "식당",
+    formIndustry: "식당",
+    plan: { biz: "restaurant", pyeong: 20 },
     image: "/concepts/ember.jpg",
     headline: "주방이 수익을 정합니다",
     lead: "손님에게 보이는 건 홀이지만, 돈을 버는 건 주방 효율과 좌석 회전입니다. 보이는 곳부터 설계하면 운영이 무너집니다.",
@@ -188,7 +236,7 @@ export const INDUSTRIES: Industry[] = [
         a: "네. 주점은 조명과 음향 설계의 비중이 더 큽니다. 업종 특성에 맞춰 상담드립니다.",
       },
     ],
-    insightSlugs: ["restaurant-checklist", "restaurant-permit", "store-flow-design"],
+    insightSlugs: ["restaurant-interior-design", "restaurant-interior-cost", "korean-bbq-restaurant-interior", "izakaya-interior", "wine-bar-interior", "restaurant-permit"],
     conceptSlugs: ["ember", "plate", "noir"],
     keywords: ["레스토랑 인테리어", "음식점 인테리어", "식당 인테리어", "주점 인테리어", "외식 매장 인테리어"],
   },
@@ -196,7 +244,8 @@ export const INDUSTRIES: Industry[] = [
     slug: "retail",
     keyword: "리테일 매장 인테리어",
     shortName: "리테일 매장",
-    formIndustry: "리테일 매장·쇼룸",
+    formIndustry: "리테일",
+    plan: { biz: "retail", pyeong: 20 },
     image: "/concepts/cityline.jpg",
     headline: "손님이 제품을 집어 들게 만드는 공간",
     lead: "아무리 좋은 제품도 손이 닿지 않으면 안 팔립니다. 리테일 공간의 일은 분위기가 아니라 '집어 들게 하는 것'입니다.",
@@ -229,7 +278,7 @@ export const INDUSTRIES: Industry[] = [
         a: "가능합니다. 이 경우 매장은 판매처이자 브랜드를 보여주는 장소라, 무엇을 보여줄지부터 정리하는 게 먼저입니다.",
       },
     ],
-    insightSlugs: ["store-flow-design", "brand-concept-first", "small-space-interior"],
+    insightSlugs: ["retail-shop-interior", "department-store-shop-interior", "popup-store-interior", "showroom-interior", "flagship-store-interior", "store-flow-design"],
     conceptSlugs: ["cityline", "nest", "forestpaws"],
     keywords: ["리테일 인테리어", "매장 인테리어", "쇼룸 인테리어", "편집숍 인테리어", "상업공간 인테리어"],
   },

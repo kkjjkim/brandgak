@@ -3,24 +3,16 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Check } from "lucide-react";
 import { Section, Eyebrow } from "@/components/section";
-import { PageHero } from "@/components/page-hero";
 import { JsonLd } from "@/components/json-ld";
-import { LeadForm } from "@/components/lead-form";
+import { ApplyForm } from "@/components/home/apply-form";
+import { Planner } from "@/components/planner/planner";
+import { getPlanPage } from "@/lib/plan-pages";
+import { PORTFOLIO } from "@/lib/portfolio";
+import { PortfolioCard } from "@/components/portfolio-card";
 import { breadcrumbLd, faqLd, pageMeta } from "@/lib/seo";
 import { INDUSTRIES, getIndustry } from "@/lib/industries";
 import { getAllInsights } from "@/lib/insights";
-import { CONCEPT_BOARDS } from "@/lib/concept-boards";
-import { ConceptBoardSpread } from "@/components/concept-board-spread";
 import { site } from "@/lib/site";
-
-// 업종 → 컨셉 보드 (2026-10 개편 새 이미지·보드)
-const BOARD_BY_INDUSTRY: Record<string, string> = {
-  "beauty-salon": "salon",
-  bakery: "bakery",
-  "large-cafe": "roastery",
-  restaurant: "dining",
-  retail: "select",
-};
 
 // 예약 글이 날짜가 되면 나타나도록 6시간마다 다시 만든다.
 export const revalidate = 21600;
@@ -38,10 +30,10 @@ export function generateMetadata({
   if (!ind) return {};
   // 검색어를 타이틀 맨 앞에 둔다 — 네이버 웹사이트 컬렉션이 정확한 문구로 잡는다.
   return pageMeta({
-    title: `${ind.keyword} — ${ind.headline}`,
+    title: `${ind.keyword} 디자인·시공 — ${ind.headline}`,
     description: ind.lead,
     path: `/interior/${ind.slug}`,
-    image: ind.image,
+    image: ind.plan ? `/og-plan-${ind.plan.biz}.jpg` : undefined,
     keywords: ind.keywords,
   });
 }
@@ -58,7 +50,8 @@ export default function IndustryPage({
   const reads = ind.insightSlugs
     .map((s) => posts.find((p) => p.slug === s))
     .filter(Boolean);
-  const board = CONCEPT_BOARDS.find((b) => b.slug === BOARD_BY_INDUSTRY[ind.slug]);
+
+  const planPage = ind.plan ? getPlanPage(ind.plan.biz) : null;
 
   return (
     <>
@@ -69,13 +62,23 @@ export default function IndustryPage({
       />
       <JsonLd data={faqLd(ind.faqs)} />
 
-      <PageHero
-        image={board ? `${board.image}-1600.webp` : ind.image}
-        note="컨셉 분위기 예시입니다."
-        eyebrow={ind.keyword}
-        title={ind.headline}
-        subtitle={ind.lead}
-      />
+      {/* 2026-12-26: 큰 제목에 검색어가 없었다("카페와 기준이 다릅니다") → 업종 이름을 제목으로, 그 문장은 아래로.
+          만든 그림 대신 그 업종 크기의 3D 배치를 바로 보여 준다. */}
+      <section className="container pb-14 pt-28 md:pb-20 md:pt-40">
+        <h1 className="text-[27px] font-bold leading-[1.35] tracking-[-0.03em] md:text-[44px]">{ind.keyword} 디자인·시공</h1>
+        <p className="mt-3 text-[17px] font-bold leading-[1.6] md:text-[20px]">{ind.headline}</p>
+        <p className="mt-2 max-w-2xl text-[15px] leading-[1.8] text-[#333] md:text-[16px]">{ind.lead}</p>
+        {ind.plan && (
+          <div className="mt-9 md:mt-14">
+            <Planner biz={ind.plan.biz} pyeong={ind.plan.pyeong} lockBiz place="interior" />
+            {planPage && (
+              <Link href={planPage.path} className="mt-4 inline-block py-2 text-[14px] underline underline-offset-4">
+                {planPage.h1} 보기
+              </Link>
+            )}
+          </div>
+        )}
+      </section>
 
       {/* 이 업종에서 공간이 하는 일 */}
       <Section>
@@ -147,18 +150,20 @@ export default function IndustryPage({
         </div>
       </Section>
 
-      {/* 이 업종의 컨셉 보드 */}
-      {board && (
-        <Section tone="muted">
-          <div className="mb-12">
-            <Eyebrow>이 업종의 컨셉 보드</Eyebrow>
-            <h2 className="mt-6 font-display text-3xl font-semibold leading-snug md:text-4xl">
-              고민을 한 문장으로, 문장을 공간으로
-            </h2>
-          </div>
-          <ConceptBoardSpread board={board} showLink={false} />
-        </Section>
-      )}
+      {/* 실제 시공 사진 */}
+      <Section tone="muted">
+        <h2 className="font-display text-2xl font-semibold leading-snug md:text-3xl">직접 시공한 매장</h2>
+        <ul className="mt-8 grid gap-y-[34px] md:grid-cols-3 md:gap-x-6">
+          {PORTFOLIO.slice(0, 3).map((p) => (
+            <li key={p.slug}>
+              <PortfolioCard item={p} sizes="(min-width: 768px) 33vw, 100vw" />
+            </li>
+          ))}
+        </ul>
+        <Link href="/portfolio" className="mt-6 inline-block py-2 text-[14px] underline underline-offset-4">
+          시공 사례 전체 보기
+        </Link>
+      </Section>
 
       {/* 이어 읽을 글 */}
       {reads.length > 0 && (
@@ -217,7 +222,7 @@ export default function IndustryPage({
           </p>
 
           <div className="mt-10">
-            <LeadForm defaults={{ industry: ind.formIndustry }} />
+            <ApplyForm industry={ind.formIndustry} />
           </div>
         </div>
       </Section>

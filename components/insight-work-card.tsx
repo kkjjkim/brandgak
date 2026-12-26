@@ -23,7 +23,7 @@ export function InsightWorkCard() {
           const img = portfolioImage(p.photo);
           return (
             <li key={p.slug}>
-              <Link href="/portfolio" className="block" data-cta="insight_mid_portfolio">
+              <Link href={`/portfolio/${p.slug}`} className="block" data-cta="insight_mid_portfolio">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={img.src}

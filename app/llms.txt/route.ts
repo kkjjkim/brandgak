@@ -1,6 +1,8 @@
 import { site } from "@/lib/site";
 import { getAllInsights } from "@/lib/insights";
 import { INDUSTRIES } from "@/lib/industries";
+import { PLAN_PAGES } from "@/lib/plan-pages";
+import { PORTFOLIO, caseTitle, portfolioMeta } from "@/lib/portfolio";
 
 // llms.txt — AI 답변엔진(ChatGPT·Claude·Perplexity 등)이 사이트를 한눈에 파악하게 하는 안내 파일.
 // 사이트맵처럼 주소만 나열하지 않고, 페이지마다 한 줄 설명을 붙여 "어떤 질문에 어느 글을 인용할지" 알려 준다.
@@ -28,6 +30,15 @@ export function GET() {
     `- [컨셉 보드](${site.url}/concepts): 업종별 공간 컨셉 예시`,
     `- [회사 소개](${site.url}/company): 팀, 원칙, 사업자 정보`,
     `- [인사이트](${site.url}/insights): 매장 인테리어·창업 실무 글 전체 목록`,
+    "",
+    "## 평수별 매장 배치 (도면·좌석 수)",
+    "",
+    `- [평수별 매장 배치 3D 미리보기](${site.url}/plan): 업종과 8~40평을 고르면 예시 배치와 좌석 수를 보여 주는 무료 도구`,
+    ...PLAN_PAGES.map((p) => `- [${p.h1}](${site.url}${p.path}): ${p.description}`),
+    "",
+    "## 시공 사례",
+    "",
+    ...PORTFOLIO.map((p) => `- [${caseTitle(p)}](${site.url}/portfolio/${p.slug}): ${portfolioMeta(p)}. ${p.line}`),
     "",
     "## 업종별 안내",
     "",

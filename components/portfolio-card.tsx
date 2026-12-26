@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { portfolioImage, portfolioMeta, type PortfolioCase } from "@/lib/portfolio";
 
@@ -14,21 +15,23 @@ export function PortfolioCard({
 }) {
   const img = portfolioImage(item.photo);
   return (
-    <figure className={cn("m-0", className)}>
+    <Link href={`/portfolio/${item.slug}`} className={cn("group block", className)}>
+    <figure className="m-0">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={img.src}
         srcSet={img.srcSet}
         sizes={sizes}
-        alt={`${item.brand} ${item.place} ${item.kind}`}
+        alt={`${item.brand} ${item.place} ${item.kind} 인테리어, ${item.pyeong}평`}
         loading="lazy"
         className="block aspect-[4/3] w-full bg-secondary object-cover"
       />
       <figcaption className="pt-2.5">
-        <b className="block text-[15px] font-bold">{item.brand}</b>
+        <b className="block text-[15px] font-bold underline-offset-4 group-hover:underline">{item.brand}</b>
         <span className="mb-1.5 mt-0.5 block text-[12.5px] text-[#888]">{portfolioMeta(item)}</span>
         <p className="text-[14px] leading-[1.65] text-[#333]">{item.line}</p>
       </figcaption>
     </figure>
+    </Link>
   );
 }

@@ -6,11 +6,13 @@ import { Reveal } from "@/components/reveal";
 import { buttonVariants } from "@/components/ui/button";
 import type { InsightMeta } from "@/lib/insights";
 
+type InsightCard = Pick<InsightMeta, "slug" | "cover" | "title" | "category" | "description">;
+
 // 인사이트 목록 — 처음 12개만 보이고 "더보기"로 펼친다.
 // 모든 카드는 HTML(DOM)에 렌더되고 초과분만 숨기므로, 검색엔진은 전체 글 링크를 본다.
 const PAGE_SIZE = 12;
 
-export function InsightList({ posts }: { posts: InsightMeta[] }) {
+export function InsightList({ posts }: { posts: InsightCard[] }) {
   const [visible, setVisible] = useState(PAGE_SIZE);
 
   if (posts.length === 0) {

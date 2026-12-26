@@ -12,6 +12,7 @@ import { ConsentNotice } from "@/components/home/consent-notice";
 import { readSource } from "@/lib/attribution";
 import { SIZE_OPTIONS, START_TIMING, WORK_TYPES } from "@/lib/leads";
 import { CTA_LABEL, site } from "@/lib/site";
+import { clearPick, PICK_EVENT, pickForm, pickLine, readPick, type PlanPick } from "@/lib/plan-pick";
 import { track } from "@/lib/track";
 import { useTurnstile } from "@/lib/use-turnstile";
 import { cn } from "@/lib/utils";
@@ -43,11 +44,12 @@ const initial: Form = { name: "", phone: "", workType: "", industry: "", size: "
 // 같은 분석 흐름을 이어 보려고 예전 홈 폼과 같은 form_type 을 쓴다.
 const FORM_TYPE = "direct";
 
-function buildMessage(f: Form) {
+function buildMessage(f: Form, pick: PlanPick | null) {
   const when = new Date().toLocaleString("ko-KR", { timeZone: "Asia/Seoul" });
   return [
     f.workType && `[공사 구분] ${f.workType}`,
     f.size && `[평수] ${f.size}`,
+    pick && `[배치 미리보기에서 고른 매장] ${pickLine(pick)}`,
     f.start && `[공사 시작 희망] ${f.start}`,
     f.dream.trim() && `[원하는 분위기·참고 매장] ${f.dream.trim()}`,
     `[동의] 개인정보 수집·이용(필수), 시공사 제공(필수) — (주)디자인드비 등 브랜드각 협력 시공사 · ${when}`,
@@ -56,12 +58,14 @@ function buildMessage(f: Form) {
     .join("\n");
 }
 
-export function ApplyForm() {
+// industry: 업종 페이지처럼 업종을 이미 아는 자리에서 미리 골라 둔다.
+export function ApplyForm({ industry = "" }: { industry?: (typeof INDUSTRIES)[number] | "" } = {}) {
   const router = useRouter();
   const formRef = useRef<HTMLFormElement>(null);
   const honeypotRef = useRef<HTMLInputElement>(null);
   const startedRef = useRef(false);
-  const [form, setForm] = useState<Form>(initial);
+  const [form, setForm] = useState<Form>({ ...initial, industry });
+  const [pick, setPick] = useState<PlanPick | null>(null);
   const [consentPrivacy, setConsentPrivacy] = useState(false);
   const [consentPartner, setConsentPartner] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -83,6 +87,19 @@ export function ApplyForm() {
     );
     io.observe(el);
     return () => io.disconnect();
+  }, []);
+
+  // 배치 미리보기에서 고른 업종·평수를 받아 칩을 미리 눌러 둔다.
+  useEffect(() => {
+    const take = (p: PlanPick | null) => {
+      if (!p) return;
+      setPick(p);
+      setForm((f) => ({ ...f, ...pickForm(p) }));
+    };
+    take(readPick());
+    const onPick = (e: Event) => take(readPick((e as CustomEvent).detail));
+    window.addEventListener(PICK_EVENT, onPick);
+    return () => window.removeEventListener(PICK_EVENT, onPick);
   }, []);
 
   function onFirstInput() {
@@ -124,7 +141,7 @@ export function ApplyForm() {
           phone: form.phone,
           industry: form.industry,
           location: form.region.trim(),
-          message: buildMessage(form),
+          message: buildMessage(form, pick),
           source: readSource(),
           company_website: honeypotRef.current?.value || "", // 허니팟
           captchaToken,
@@ -136,6 +153,7 @@ export function ApplyForm() {
         track("form_error", { form_type: FORM_TYPE, reason: `http_${res.status}` });
         throw new Error(data.error || "신청 중 문제가 생겼어요. 잠시 뒤 다시 눌러 주세요.");
       }
+      clearPick();
       router.push("/complete");
     } catch (err) {
       setError(err instanceof Error ? err.message : "잠시 뒤 다시 눌러 주세요.");
@@ -151,6 +169,25 @@ export function ApplyForm() {
         <label htmlFor="company_website">회사명 (입력하지 마세요)</label>
         <input ref={honeypotRef} id="company_website" name="company_website" type="text" tabIndex={-1} autoComplete="off" defaultValue="" />
       </div>
+
+      {pick && (
+        <div className="flex items-start justify-between gap-4 border-l-2 border-foreground py-1 pl-4 text-[14px] leading-[1.6]">
+          <p>
+            <span className="block text-[13px] text-[#555]">함께 보내는 배치</span>
+            {pickLine(pick)}
+          </p>
+          <button
+            type="button"
+            onClick={() => {
+              setPick(null);
+              clearPick();
+            }}
+            className="shrink-0 px-2 py-2 text-[13px] underline underline-offset-4"
+          >
+            빼기
+          </button>
+        </div>
+      )}
 
       <div className="grid gap-x-8 gap-y-5 sm:grid-cols-2">
         <div className="grid gap-1.5">
@@ -197,7 +234,7 @@ export function ApplyForm() {
           id="apply-dream"
           name="dream"
           rows={1}
-          maxLength={700}
+          maxLength={550}
           value={form.dream}
           onChange={(e) => set("dream", e.target.value)}
           placeholder="예: 원목에 밝은 톤, 오래 머무는 카페"

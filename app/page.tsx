@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { PhotoHero } from "@/components/home/photo-hero";
 import { PortfolioList } from "@/components/home/portfolio-list";
 import { HomeNote } from "@/components/home/home-note";
+import { HomePlanner } from "@/components/home/home-planner";
 import { ApplyForm } from "@/components/home/apply-form";
 import { site } from "@/lib/site";
 
@@ -24,6 +25,7 @@ export default function HomePage() {
   return (
     <>
       <PhotoHero />
+      <HomePlanner />
       <PortfolioList />
       <HomeNote />
 

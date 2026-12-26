@@ -19,8 +19,11 @@ export function PhotoHero() {
 
       <div className="container pb-2 pt-7 md:pt-14">
         {/* 2026-11-17: 첫 화면에서 "무엇을 하는 곳인지"가 안 보였다(헤드라인이 질문뿐). 한 줄로 업종을 밝힌다. */}
-        <p className="mb-2 text-[13px] tracking-[0.01em] text-[#666] md:text-[14px]">매장 인테리어 디자인 · 시공</p>
         <h1 className="text-[25px] font-bold leading-[1.4] tracking-[-0.03em] md:text-[40px]">
+          {/* 2026-12-26: 업종 한 줄을 제목 안으로 — 검색엔진이 읽는 큰 제목에 "매장 인테리어"가 없었다. */}
+          <span className="mb-2 block text-[14px] font-normal leading-normal tracking-[0.01em] text-[#555] md:text-[16px]">
+            매장 인테리어 디자인 · 시공
+          </span>
           포트폴리오만 봐서는
           <br />
           감이 안 오시죠?

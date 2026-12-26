@@ -6,6 +6,7 @@ import { Section } from "@/components/section";
 import { PageHero } from "@/components/page-hero";
 import { CtaSection } from "@/components/cta-section";
 import { InsightWorkCard } from "@/components/insight-work-card";
+import { InsightPlanCard } from "@/components/insight-plan-card";
 import { ReadTracker } from "@/components/read-tracker";
 import { JsonLd } from "@/components/json-ld";
 import { articleLd, breadcrumbLd, faqLd, pageMeta } from "@/lib/seo";
@@ -107,6 +108,7 @@ export default function InsightPage({ params }: { params: { slug: string } }) {
             dangerouslySetInnerHTML={{ __html: htmlRest }}
           />
         )}
+        <InsightPlanCard slug={post.slug} />
         <InsightFaq items={post.faq} />
         <ReadTracker slug={post.slug} />
 

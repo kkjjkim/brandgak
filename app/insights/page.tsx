@@ -53,7 +53,10 @@ export default function InsightsPage() {
       />
 
       <Section>
-        <InsightList posts={posts} />
+        {/* 카드에 쓰는 값만 넘긴다 — 글마다 요약·질문답까지 실려 페이지가 630KB 였다(2026-12-26). */}
+        <InsightList
+          posts={posts.map(({ slug, cover, title, category, description }) => ({ slug, cover, title, category, description }))}
+        />
       </Section>
 
       {/* 주제별로 찾기 — 날짜순 카드 아래에 같은 주제의 글을 글자 링크로 모아 둔다(2026-12-12). */}

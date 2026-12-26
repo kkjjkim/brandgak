@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { site } from "@/lib/site";
 import { getAllInsights } from "@/lib/insights";
+import { PAGES_UPDATED, updatedPaths } from "@/lib/page-updates";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -35,6 +36,8 @@ export async function GET(request: Request) {
     // 크게 고친 글(updated)도 같이 알린다 — 보강한 글을 검색엔진이 다시 읽게(2026-12-12).
     .filter((p) => days.has(p.date) || days.has(p.updated))
     .map((p) => `${site.url}/insights/${p.slug}`);
+  // 글이 아닌 페이지를 고친 날에는 그 페이지들도 같이 알린다(예전에는 새 페이지가 생겨도 글만 보냈다).
+  if (days.has(PAGES_UPDATED)) candidates.push(...updatedPaths().map((path) => `${site.url}${path}`));
 
   // 실제로 열리는 글만 보낸다 — 이 요청이 ISR 캐시도 데워 준다.
   const live: string[] = [];
